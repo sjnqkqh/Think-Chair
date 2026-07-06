@@ -3,11 +3,10 @@ from app.graph.prompts.constraints.ascii_ban import ASCII_DIAGRAM_BAN
 from app.graph.prompts.constraints.emoji_ban import EMOJI_BAN
 from app.graph.prompts.constraints.chinese_ban import CHINESE_BAN
 from app.graph.prompts.persona.base_persona import BASE_PERSONA
-from app.graph.prompts.phases.draft import DRAFT
+from app.graph.prompts.phases.document import DOCUMENT
 from app.graph.prompts.phases.feedback import FEEDBACK
 from app.graph.prompts.phases.inspect import INSPECT
 from app.graph.prompts.phases.outline import OUTLINE
-from app.graph.prompts.phases.polish import POLISH
 from app.graph.prompts.phases.say import SAY
 from app.graph.prompts.types import PromptTemplate
 
@@ -16,8 +15,7 @@ PHASE_ROLES = {
     "inspect": "checkpoint",
     "feedback": "checkpoint",
     "outline": "generate",
-    "draft": "generate",
-    "polish": "generate",
+    "document": "generate",
 }
 
 PHASE_INSTRUCTIONS = {
@@ -25,8 +23,7 @@ PHASE_INSTRUCTIONS = {
     "inspect": INSPECT,
     "feedback": FEEDBACK,
     "outline": OUTLINE,
-    "draft": DRAFT,
-    "polish": POLISH,
+    "document": DOCUMENT,
 }
 
 GLOBAL_CONSTRAINTS = [CHINESE_BAN, ASCII_DIAGRAM_BAN, EMOJI_BAN]

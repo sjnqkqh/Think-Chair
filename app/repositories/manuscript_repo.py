@@ -6,7 +6,9 @@ from app.models.manuscript import Manuscript, ManuscriptStatus, ManuscriptVersio
 from app.models.user import User
 
 
-def create(db: Session, user: User, topic: str, concept, audience_level: str | None) -> Manuscript:
+def create(
+    db: Session, user: User, topic: str, concept, audience_level: str | None
+) -> Manuscript:
     manuscript = Manuscript(
         user_id=user.id,
         topic=topic,
@@ -48,6 +50,20 @@ def list_versions_by_manuscript(
         )
         .order_by(ManuscriptVersion.created_at.asc())
         .all()
+    )
+
+
+def get_latest_version_by_kind(
+    db: Session, manuscript_id: str, kind: str
+) -> ManuscriptVersion | None:
+    return (
+        db.query(ManuscriptVersion)
+        .filter(
+            ManuscriptVersion.manuscript_id == uuid.UUID(manuscript_id),
+            ManuscriptVersion.kind == kind,
+        )
+        .order_by(ManuscriptVersion.revision.desc())
+        .first()
     )
 
 
